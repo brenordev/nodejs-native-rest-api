@@ -1,0 +1,22 @@
+{
+  "name": "api-rest-nodejs-vanilla",
+  "version": "1.0.0",
+  "description": "<p align=\"center\">\r   <img src=\"./assets/bannerpng.png\" alt=\"API Node.js Pura\" width=\"100%\">\r </p>",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "node server.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brenordev/nodejs-native-rest-api.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/brenordev/nodejs-native-rest-api/issues"
+  },
+  "homepage": "https://github.com/brenordev/nodejs-native-rest-api#readme"
+}
