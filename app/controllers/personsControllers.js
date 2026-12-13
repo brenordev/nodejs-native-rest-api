@@ -11,9 +11,19 @@ class PersonsControllers {
     }
   }
 
-  getByid(req, res) {
-    res.writeHead(200, { 'Content-Type': 'application/json' });
-    console.log('GET :: /persons/:id :: GETBYID');
+  getByid(req, res, id) {
+    const person = persons.find((p) => id === p.id);
+
+    if (!person) {
+      res.writeHead(400, 'Erro', { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ error: 'PERSON_NOT_FOUND' }));
+    }
+
+    res.writeHead(200, 'Ok', {
+      'Content-Type': 'application/json',
+    });
+
+    res.end(JSON.stringify(person));
   }
 
   create(req, res) {
