@@ -53,8 +53,18 @@ class PersonsControllers {
     console.log('PUT :: /persons/:id :: UPDATE');
   }
 
-  remove(req, res) {
-    console.log('DELETE :: /persons :: REMOVE');
+  remove(req, res, id) {
+    const index = persons.findIndex((p) => id === p.id);
+
+    if (index === -1) {
+      res.writeHead(404, 'Erro', { 'Content-type': 'application/json' });
+      return res.end(JSON.stringify({ error: 'PERSON_NOT_FOUND' }));
+    }
+
+    const [deletedPerson] = persons.splice(index, 1);
+
+    res.writeHead(200, 'Ok', { 'Content-Type': 'application/json' });
+    res.end(JSON.stringify(deletedPerson));
   }
 }
 

@@ -18,6 +18,11 @@ function personsRoutes(req, res) {
   if (req.method === 'GET' && req.url === `/persons/${id}`) {
     personsControllers.getByid(req, res, id);
   }
+
+  if (req.method === 'DELETE' && req.url === `/persons/${id}`) {
+    console.log('CHEGOU NA ROTA');
+    personsControllers.remove(req, res, id);
+  }
 }
 
 export default personsRoutes;
