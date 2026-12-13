@@ -5,6 +5,10 @@ function personsRoutes(req, res) {
   if (req.method === 'GET' && req.url === '/persons') {
     personsControllers.list(req, res);
   }
+
+  if (req.method === 'POST' && req.url === '/persons') {
+    personsControllers.create(req, res);
+  }
 }
 
 export default personsRoutes;
